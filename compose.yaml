@@ -1,0 +1,16 @@
+services:
+  app:
+    image: zhangp365/comfyui
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./models:/data
+      - ./extra_model_paths.yaml:/app/extra_model_paths.yaml:ro
+      - ./workflows:/app/user/default/workflows/
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['0']
+              capabilities: [gpu]

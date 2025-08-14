@@ -1,0 +1,14 @@
+# Extra model search paths for ComfyUI inside the container
+# We mount the host ./models directory to /data.
+# Use the official structure: a top-level profile (comfyui) with base_path
+
+comfyui:
+  base_path: /data
+  # is_default: true  # uncomment to prefer these for downloads/UI
+
+  # Common model categories. Values are paths relative to base_path,
+  # or use a multi-line block (|) to provide multiple folders.
+  text_encoders: text_encoders
+  diffusion_models: diffusion_models
+  loras: loras
+  vae: vae
